@@ -1,0 +1,48 @@
+:root{--bg:#fff;--text:#16202b;--muted:#5c6773;--line:#e4e8ec;--accent:#1f4e79}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;color-scheme:light}
+body{min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic Medium","Meiryo",sans-serif;font-size:16px;line-height:1.8;letter-spacing:.02em}
+main{flex:1}
+a{color:var(--accent);text-underline-offset:4px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+ul,ol{list-style:none}
+.wrap{width:100%;max-width:960px;margin:0 auto;padding-left:24px;padding-right:24px}
+.site-header{border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding-top:14px;padding-bottom:14px}
+.logo{color:var(--text);text-decoration:none;font-weight:600;font-size:1.1rem;letter-spacing:.08em}
+nav{display:flex;gap:28px}
+nav a{color:var(--muted);text-decoration:none;font-size:.9rem;padding:8px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current=page]{color:var(--text);border-bottom-color:var(--accent)}
+.hero{padding-top:128px;padding-bottom:112px}
+.hero h1{font-size:clamp(2.2rem,8vw,3.6rem);font-weight:600;letter-spacing:.08em;line-height:1.4}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 14px;font-size:.8rem;color:var(--muted);margin-bottom:20px}
+.lead{color:var(--muted);margin-top:12px}
+.page-head{padding-top:64px;padding-bottom:32px}
+.page-head h1{font-size:1.8rem;font-weight:600;letter-spacing:.08em}
+.eyebrow{color:var(--accent);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase}
+.section{padding-bottom:88px}
+.section h2{font-size:1.2rem;font-weight:600;margin-bottom:20px}
+.business-list{counter-reset:b;border-top:1px solid var(--line)}
+.business-list li{counter-increment:b;display:flex;gap:24px;align-items:baseline;padding:22px 4px;border-bottom:1px solid var(--line)}
+.business-list li::before{content:counter(b,decimal-leading-zero);color:var(--accent);font-size:.8rem;font-variant-numeric:tabular-nums}
+.more{display:inline-block;margin-top:24px;padding:6px 0;font-size:.9rem}
+.profile{border-top:1px solid var(--line)}
+.profile>div{display:grid;grid-template-columns:180px 1fr;gap:8px 24px;padding:22px 4px;border-bottom:1px solid var(--line)}
+.profile dt{color:var(--muted);font-size:.9rem}
+.empty{border:1px solid var(--line);border-radius:6px;padding:56px 20px;text-align:center}
+.notice-list{border-top:1px solid var(--line);margin-bottom:48px}
+.notice-list li{display:grid;grid-template-columns:180px 1fr;gap:4px 24px;padding:20px 4px;border-bottom:1px solid var(--line)}
+.notice-list time{color:var(--muted);font-size:.9rem}
+.notice-list a{overflow-wrap:anywhere}
+.filetype{display:inline-block;margin-left:10px;border:1px solid var(--line);border-radius:3px;padding:0 6px;font-size:.7rem;color:var(--muted)}
+.site-footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+.site-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:32px;padding-bottom:32px}
+@media (max-width:600px){
+.wrap{padding-left:20px;padding-right:20px}
+.site-header nav{width:100%;justify-content:space-between;gap:12px}
+.hero{padding-top:72px;padding-bottom:64px}
+.page-head{padding-top:44px;padding-bottom:24px}
+.section{padding-bottom:64px}
+.profile>div,.notice-list li{grid-template-columns:1fr}
+.business-list li{gap:16px}
+}
