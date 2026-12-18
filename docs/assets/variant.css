@@ -81,3 +81,11 @@ html[lang="ja"] body{font-family:"Hiragino Sans","Yu Gothic",Meiryo,system-ui,sa
 .hero-visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:28px;padding:30px 0}.hero-visual{height:300px;min-height:0}.hero-visual img{object-position:center 38%}.hero h1{font-size:clamp(30px,5.5vw,44px)}}
 @media(max-width:650px){.hero .wrap{display:flex;flex-direction:column;gap:24px;padding:22px 0 34px}.hero-visual{order:-1;width:100%;height:210px;align-self:auto}.herotext{padding:0}.hero h1{font-size:clamp(26px,7vw,38px)}}
+
+/* Bright photograph as the full hero background. */
+.hero{background:#eaf5fc url("daylight-office.jpg") center 42%/cover no-repeat;isolation:isolate}
+.hero:before{display:block;content:"";position:absolute;inset:0;z-index:-1;opacity:1;background:linear-gradient(90deg,rgba(248,252,255,.98) 0%,rgba(248,252,255,.94) 35%,rgba(248,252,255,.73) 56%,rgba(248,252,255,.1) 82%,rgba(248,252,255,0) 100%)}
+.hero:after{display:none;content:none}.hero .wrap{display:block;padding:0;min-height:590px}
+.herotext{padding:68px 0;max-width:760px}.hero h1{font-size:clamp(32px,4.2vw,58px)}.hero .lead{max-width:720px;font-size:16px}
+@media(max-width:900px){.hero .wrap{display:block;padding:0;min-height:0}.herotext{padding:52px 0;max-width:690px}.hero:before{background:linear-gradient(90deg,rgba(248,252,255,.97),rgba(248,252,255,.86) 65%,rgba(248,252,255,.4))}}
+@media(max-width:650px){.hero{background-position:60% center}.hero .wrap{display:block;padding:0}.herotext{padding:40px 0}.hero h1{font-size:clamp(26px,7vw,38px)}.hero:before{background:rgba(248,252,255,.86)}}
