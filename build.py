@@ -9,7 +9,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent
 PUBLIC = ROOT / "docs"
 PDF_DIR = PUBLIC / "documents" / "notices"
-CATEGORIES = {"financial": "決算公告", "other": "その他の公告"}
+CATEGORIES = {"financial": "Financial Notices", "other": "Other Notices"}
 
 def load_notices():
     data = json.loads((ROOT / "content" / "notices.json").read_text(encoding="utf-8"))
@@ -38,7 +38,7 @@ def load_notices():
 
 def notice_body(notices):
     if not notices:
-        content = '<p class="empty">現在掲載中の公告はございません</p>'
+        content = '<p class="empty">There are no public notices currently available.</p>'
     else:
         content = ""
         for key, label in CATEGORIES.items():
@@ -53,7 +53,7 @@ def notice_body(notices):
             for n in group:
                 d = datetime.date.fromisoformat(n["published_on"])
                 rows += (
-                    f'<li><time datetime="{d.isoformat()}">{d.year}年{d.month}月{d.day}日</time>'
+                    f'<li><time datetime="{d.isoformat()}">{d.isoformat()}</time>'
                     f'<a href="documents/notices/{n["file"]}">{html.escape(n["title"])}'
                     '<span class="filetype">PDF</span></a></li>'
                 )
