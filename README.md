@@ -51,3 +51,9 @@ GitHub Pagesで `main` ブランチの `docs/` を公開しています。反映
 ## 会社サイトの更新
 
 SEO・LLMO向けに6つのサービスページ、固有canonical、構造化データ、サイトマップを用意。会社情報と問い合わせ窓口を確認して更新してください。
+
+## 日本語・英語
+
+日本語は `docs/`、英語は `docs/en/` にあります。ヘッダーの言語切り替えは、同じページの別言語版へ移動します。本文を変更する場合は両言語を更新し、canonical・hreflangと `docs/sitemap.xml` を維持してください。画像・CSS・JavaScriptは `docs/assets/` で共有します。
+
+`python3 build.py` は `content/notice-template.html` と `content/notice-template.en.html` から両言語の公告ページを生成します。公告原文・PDFは共通の `content/notices.json` と `docs/documents/notices/` を使用します。

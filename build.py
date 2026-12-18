@@ -36,12 +36,14 @@ def load_notices():
     return notices
 
 
-def notice_body(notices):
+def notice_body(notices, lang="ja"):
+    categories = {"financial": "決算公告", "other": "その他の公告"} if lang == "ja" else CATEGORIES
+    prefix = "../" if lang == "en" else ""
     if not notices:
-        content = '<p class="empty">There are no public notices currently available.</p>'
+        content = '<p class="empty">' + ('現在掲載中の公告はございません' if lang == 'ja' else 'There are no public notices currently available.') + '</p>'
     else:
         content = ""
-        for key, label in CATEGORIES.items():
+        for key, label in categories.items():
             group = sorted(
                 (n for n in notices if n["category"] == key),
                 key=lambda n: n["published_on"],
@@ -54,7 +56,7 @@ def notice_body(notices):
                 d = datetime.date.fromisoformat(n["published_on"])
                 rows += (
                     f'<li><time datetime="{d.isoformat()}">{d.isoformat()}</time>'
-                    f'<a href="documents/notices/{n["file"]}">{html.escape(n["title"])}'
+                    f'<a href="{prefix}documents/notices/{n["file"]}">{html.escape(n["title"])}'
                     '<span class="filetype">PDF</span></a></li>'
                 )
             content += f'<h2>{label}</h2><ul class="notice-list">{rows}</ul>'
@@ -63,10 +65,14 @@ def notice_body(notices):
 
 def build():
     notices=load_notices()
-    template=(ROOT / "content" / "notice-template.html").read_text(encoding="utf-8")
-    if template.count("{{NOTICE_LIST}}") != 1:
-        sys.exit("notice-template.html に公告のプレースホルダーが1つ必要です")
-    (PUBLIC / "notice.html").write_text(template.replace("{{NOTICE_LIST}}", notice_body(notices), 1), encoding="utf-8")
+    for lang, filename, destination in [
+        ("ja", "notice-template.html", PUBLIC / "notice.html"),
+        ("en", "notice-template.en.html", PUBLIC / "en" / "notice.html"),
+    ]:
+        template = (ROOT / "content" / filename).read_text(encoding="utf-8")
+        if template.count("{{NOTICE_LIST}}") != 1:
+            sys.exit(f"{filename}: exactly one notice placeholder is required")
+        destination.write_text(template.replace("{{NOTICE_LIST}}", notice_body(notices, lang), 1), encoding="utf-8")
     print(f"生成しました（掲載中の公告: {len(notices)}件）")
 
 if __name__ == "__main__":
