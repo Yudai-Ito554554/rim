@@ -1,0 +1,3 @@
+const button=document.querySelector('.menu'),nav=document.querySelector('.navlinks');
+function closeMenu(){nav.classList.remove('open');button.setAttribute('aria-expanded','false');button.textContent='☰'}
+if(button&&nav){button.addEventListener('click',()=>{const open=nav.classList.toggle('open');button.setAttribute('aria-expanded',String(open));button.textContent=open?'×':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();button.focus()}})}
