@@ -11,8 +11,8 @@ ROOT = pathlib.Path(__file__).resolve().parent
 PUBLIC = ROOT / "docs"
 PDF_DIR = PUBLIC / "documents" / "notices"
 
-# 404ページ内のリンクに使う。サブディレクトリで公開する場合は "/リポジトリ名/" にする。
-BASE_PATH = "/rim/"
+# 404ページ内のリンクに使う。サブディレクトリで公開する場合のみ "/ディレクトリ名/" にする。
+BASE_PATH = "/"
 
 COMPANY = "株式会社Rim"
 CATEGORIES = {"financial": "決算公告", "other": "その他の公告"}
